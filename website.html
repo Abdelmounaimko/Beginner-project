@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة تفاعلية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1840f2 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        /* عداد تفاعلي */
+        .counter-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .counter {
+            font-size: 4em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            margin: 5px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* مغير الألوان */
+        .color-picker {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .color-btn {
+            width: 60px;
+            height: 60px;
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.2);
+            border-color: #333;
+        }
+
+        /* قائمة المهام */
+        .todo-input {
+            width: 70%;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            font-size: 1em;
+            margin-left: 10px;
+        }
+
+        .todo-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .todo-item {
+            background: white;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .todo-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        /* آلة حاسبة بسيطة */
+        .calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5em;
+            text-align: center;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            padding: 20px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #667eea;
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .calc-btn.operator {
+            background: #764ba2;
+        }
+
+        /* رسام */
+        canvas {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            cursor: crosshair;
+            display: block;
+            margin: 20px auto;
+            background: white;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .palette-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .palette-color.active {
+            border-color: #333;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 صفحة تفاعلية متعددة الميزات</h1>
+
+        <!-- العداد -->
+        <div class="section">
+            <h2>📊 عداد تفاعلي</h2>
+            <div class="counter-box">
+                <div class="counter" id="counter">0</div>
+                <button class="btn btn-success" onclick="increment()">➕ زيادة</button>
+                <button class="btn btn-danger" onclick="decrement()">➖ نقصان</button>
+                <button class="btn btn-primary" onclick="reset()">🔄 إعادة تعيين</button>
+            </div>
+        </div>
+
+        <!-- مغير الخلفية -->
+        <div class="section">
+            <h2>🎨 غيّر لون الخلفية</h2>
+            <div class="color-picker">
+                <div class="color-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="changeBackground('linear-gradient(135deg, #667eea 0%, #764ba2 100%)')"></div>
+                <div class="color-btn" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" onclick="changeBackground('linear-gradient(135deg, #f093fb 0%, #f5576c 100%)')"></div>
+                <div class="color-btn" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);" onclick="changeBackground('linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)')"></div>
+                <div class="color-btn" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);" onclick="changeBackground('linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)')"></div>
+                <div class="color-btn" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);" onclick="changeBackground('linear-gradient(135deg, #fa709a 0%, #fee140 100%)')"></div>
+                <div class="color-btn" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);" onclick="changeBackground('linear-gradient(135deg, #30cfd0 0%, #330867 100%)')"></div>
+            </div>
+        </div>
+
+        <!-- قائمة المهام -->
+        <div class="section">
+            <h2>✅ قائمة المهام</h2>
+            <div style="text-align: center;">
+                <input type="text" id="todoInput" class="todo-input" placeholder="أضف مهمة جديدة...">
+                <button class="btn btn-primary" onclick="addTodo()">إضافة</button>
+            </div>
+            <ul class="todo-list" id="todoList"></ul>
+        </div>
+
+        <!-- آلة حاسبة -->
+        <div class="section">
+            <h2>🔢 آلة حاسبة</h2>
+            <div class="calculator">
+                <input type="text" id="calcDisplay" class="calc-input" readonly value="0">
+                <div class="calc-buttons">
+                    <button class="calc-btn" onclick="appendCalc('7')">7</button>
+                    <button class="calc-btn" onclick="appendCalc('8')">8</button>
+                    <button class="calc-btn" onclick="appendCalc('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendCalc('/')">÷</button>
+                    <button class="calc-btn" onclick="appendCalc('4')">4</button>
+                    <button class="calc-btn" onclick="appendCalc('5')">5</button>
+                    <button class="calc-btn" onclick="appendCalc('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+                    <button class="calc-btn" onclick="appendCalc('1')">1</button>
+                    <button class="calc-btn" onclick="appendCalc('2')">2</button>
+                    <button class="calc-btn" onclick="appendCalc('3')">3</button>
+                    <button class="calc-btn operator" onclick="appendCalc('-')">-</button>
+                    <button class="calc-btn" onclick="clearCalc()">C</button>
+                    <button class="calc-btn" onclick="appendCalc('0')">0</button>
+                    <button class="calc-btn operator" onclick="calculateCalc()">=</button>
+                    <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة الرسم -->
+        <div class="section">
+            <h2>🎨 لوحة رسم</h2>
+            <div class="color-palette">
+                <div class="palette-color active" style="background: #000;" onclick="changeDrawColor('#000')"></div>
+                <div class="palette-color" style="background: #f00;" onclick="changeDrawColor('#f00')"></div>
+                <div class="palette-color" style="background: #0f0;" onclick="changeDrawColor('#0f0')"></div>
+                <div class="palette-color" style="background: #00f;" onclick="changeDrawColor('#00f')"></div>
+                <div class="palette-color" style="background: #ff0;" onclick="changeDrawColor('#ff0')"></div>
+                <div class="palette-color" style="background: #f0f;" onclick="changeDrawColor('#f0f')"></div>
+            </div>
+            <canvas id="canvas" width="600" height="300"></canvas>
+            <div style="text-align: center;">
+                <button class="btn btn-danger" onclick="clearCanvas()">مسح اللوحة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // العداد
+        let count = 0;
+        function increment() {
+            count++;
+            document.getElementById('counter').textContent = count;
+        }
+        function decrement() {
+            count--;
+            document.getElementById('counter').textContent = count;
+        }
+        function reset() {
+            count = 0;
+            document.getElementById('counter').textContent = count;
+        }
+
+        // مغير الخلفية
+        function changeBackground(color) {
+            document.body.style.background = color;
+        }
+
+        // قائمة المهام
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            if (text === '') return;
+    
+            const li = document.createElement('li');
+            li.className = 'todo-item';
+            li.innerHTML = `
+                <span onclick="this.parentElement.classList.toggle('completed')" style="cursor:pointer; flex:1;"></span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">حذف</button>
+            `;
+            li.querySelector('span').textContent = text; // السطر الجديد
+            document.getElementById('todoList').appendChild(li);
+            input.value = '';
+        }
+
+        document.getElementById('todoInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        // الآلة الحاسبة
+        function appendCalc(value) {
+            const display = document.getElementById('calcDisplay');
+            if (display.value === '0') {
+                display.value = value;
+            } else {
+                display.value += value;
+            }
+        }
+
+        function clearCalc() {
+            document.getElementById('calcDisplay').value = '0';
+        }
+
+        function calculateCalc() {
+            const display = document.getElementById('calcDisplay');
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = 'خطأ';
+            }
+        }
+
+        // لوحة الرسم
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        let currentColor = '#000';
+
+        canvas.addEventListener('mousedown', () => drawing = true);
+        canvas.addEventListener('mouseup', () => drawing = false);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseleave', () => drawing = false);
+
+        function draw(e) {
+            if (!drawing) return;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = currentColor;
+
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function changeDrawColor(color) {
+            currentColor = color;
+            document.querySelectorAll('.palette-color').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // رسم أولي
+        ctx.beginPath();
+    </script>
+</body>
+</html>
